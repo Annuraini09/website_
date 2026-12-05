@@ -4,24 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Anggota & Kegiatan - Deutsch Club</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="dc-info">
-    <nav class="dc-navbar">
-        <div class="dc-container dc-nav-inner">
-            <a class="dc-brand" href="{{ route('home') }}">
-                <img src="{{ asset('images/logo-dc.jpg') }}" alt="Logo Deutsch Club">
-                <span><strong>German Club</strong><small>Lernen · Freundschaft · Kultur</small></span>
-            </a>
-            <div class="dc-nav-links">
-                <a href="{{ route('home') }}">Beranda</a>
-                <a href="{{ route('profile') }}">Profil</a>
-                <a class="active" href="{{ route('info') }}">Anggota & Kegiatan</a>
-                <a href="{{ route('login') }}">Login</a>
-            </div>
-        </div>
-    </nav>
+    @include('public.partials.nav', ['active' => 'info'])
 
     <header class="dc-info-hero">
         <div class="dc-container">
@@ -114,12 +100,6 @@
         <blockquote class="dc-quote">“Gemeinsam lernen, gemeinsam wachsen.”</blockquote>
     </main>
 
-    <footer class="dc-footer">
-        <div class="dc-footer-stripe" aria-hidden="true"></div>
-        <div class="dc-container dc-footer-inner">
-            <span>Deutsch Club © {{ date('Y') }} · SMKN 1 Garut</span>
-            <a href="{{ route('home') }}">Kembali ke beranda</a>
-        </div>
-    </footer>
+    @include('public.partials.footer')
 </body>
 </html>
